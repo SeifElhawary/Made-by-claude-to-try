@@ -12,8 +12,7 @@ const INFO = {
   dateISO: "2026-12-18T19:00:00+02:00",
   dateText: "Friday, 18 December 2026",
   timeText: "7:00 PM",
-  venue: "The Venue", // ← اكتب اسم القاعة
-  address: "Open the map for directions",
+  venue: "EL-BOSTAGE HALL",
   dress: "Elegant, in soft pastel tones",
   mapUrl: "https://maps.app.goo.gl/bst4dt2PmQ7badFt6",
   phone: "201004737257",
@@ -370,8 +369,7 @@ export default function EngagementInvitation() {
         <p className="lbl">Where & what to wear</p>
         <Chars text="Find us here" />
         <div className="vgrid">
-          <div className="vc"><h3>Venue</h3><p>{INFO.venue}</p></div>
-          <div className="vc"><h3>Address</h3><p>{INFO.address}</p></div>
+          <div className="vc"><h3>Hall</h3><p>{INFO.venue}</p></div>
           <div className="vc"><h3>Dress code</h3><p>{INFO.dress}</p></div>
         </div>
         <div className="actions">
