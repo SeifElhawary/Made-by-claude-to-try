@@ -60,6 +60,20 @@ const css = `
 .seal{left:50%;top:62%;width:76px;height:76px;z-index:6;border-radius:50%;display:flex;align-items:center;justify-content:center;
   background:radial-gradient(circle at 35% 30%,#F1DDA9,#C8A464 55%,#8F6A2C);color:#fff;font-style:italic;font-size:22px;box-shadow:0 6px 16px rgba(120,80,30,.45)}
 
+/* intro decor */
+.env{z-index:2}.open-btn{position:relative;z-index:2}
+.halo{position:absolute;left:50%;top:46%;width:min(130vw,840px);aspect-ratio:1;border:1px dashed var(--gold2);border-radius:50%;pointer-events:none}
+.halo.h2r{width:min(100vw,640px);border-style:solid;opacity:.5}
+.fl{position:absolute;pointer-events:none;z-index:1;filter:drop-shadow(0 18px 22px rgba(185,128,111,.28))}
+.fl svg{width:100%;height:auto;overflow:visible}
+.fl.a{left:-60px;bottom:-50px;width:min(60vw,360px)}
+.fl.b{right:-60px;top:-50px;width:min(56vw,330px);transform-origin:center}
+.fl.c{left:3%;top:5%;width:min(30vw,170px)}
+.fl.d{right:4%;bottom:7%;width:min(32vw,190px)}
+.tw{position:absolute;width:10px;height:10px;background:var(--gold);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none}
+.intro .petal{z-index:1}
+.bp{position:fixed;width:14px;height:20px;border-radius:80% 0 80% 0;pointer-events:none;z-index:200}
+
 /* hero */
 .hero{background:radial-gradient(ellipse at 50% 15%,#fff 0%,var(--ivory) 45%,var(--blush) 140%)}
 .rings{width:170px;height:100px}
@@ -133,6 +147,42 @@ const Chars = ({ text, className = "" }) => (
 );
 const Icon = ({ d }) => <svg viewBox="0 0 48 48">{d}</svg>;
 
+const PAL = {
+  pink: { a: "#F2B8B5", b: "#E99AA0", c: "#D87C86", s: "#C46A75" },
+  blush: { a: "#FBE0DC", b: "#F4C6C3", c: "#E8A9AB", s: "#D58E94" },
+  champ: { a: "#F6E7C4", b: "#EBCF93", c: "#D9B46A", s: "#B98F45" },
+};
+const Rose = ({ x, y, s = 1, p = "pink" }) => {
+  const { a, b, c, s: st } = PAL[p];
+  return (
+    <g className="rose" transform={`translate(${x - 50 * s} ${y - 50 * s}) scale(${s})`}>
+      {[0, 72, 144, 216, 288].map((r) => (
+        <ellipse key={r} cx="50" cy="27" rx="21" ry="25" fill={a} stroke={st} strokeWidth=".8" transform={`rotate(${r} 50 50)`} />
+      ))}
+      {[36, 108, 180, 252, 324].map((r) => (
+        <ellipse key={r} cx="50" cy="35" rx="15" ry="19" fill={b} stroke={st} strokeWidth=".8" transform={`rotate(${r} 50 50)`} />
+      ))}
+      <circle cx="50" cy="50" r="15" fill={c} stroke={st} strokeWidth=".8" />
+      <path d="M50 50 m-6 0 a6 6 0 1 1 6 6 a10 10 0 1 1 -10 -10" fill="none" stroke={st} strokeWidth="1.4" strokeLinecap="round" />
+    </g>
+  );
+};
+const Leaf = ({ x, y, r, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <path d="M0 0 C20 -22 60 -22 84 0 C60 22 20 22 0 0Z" fill="#A9BFA8" stroke="#8FA88E" strokeWidth="1" />
+    <path d="M4 0 H76" stroke="#8FA88E" strokeWidth="1" />
+  </g>
+);
+const Bouquet = ({ mini, flip }) => (
+  <svg viewBox="0 0 300 300" style={flip ? { transform: "scaleX(-1)" } : null}>
+    <Leaf x="150" y="170" r="-150" s="1.3" /><Leaf x="150" y="170" r="-30" s="1.3" />
+    <Leaf x="120" y="190" r="120" s="1.1" /><Leaf x="170" y="120" r="-80" s="1.1" />
+    {!mini && <><Rose x="225" y="95" s="1.05" p="champ" /><Rose x="70" y="225" s="1" p="blush" /></>}
+    <Rose x="150" y="160" s={mini ? 1.7 : 1.5} p="pink" />
+    {mini && <Rose x="215" y="95" s="1" p="blush" />}
+  </svg>
+);
+
 export default function EngagementInvitation() {
   const root = useRef(null);
   const heroTl = useRef(null);
@@ -165,6 +215,26 @@ export default function EngagementInvitation() {
       gsap.to(".env", { y: -10, repeat: -1, yoyo: true, duration: 2, ease: "sine.inOut", delay: 1.6 });
       gsap.to(".seal", { scale: 1.12, repeat: -1, yoyo: true, duration: 0.9, ease: "sine.inOut" });
       gsap.fromTo(".open-btn", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, delay: 1 });
+      gsap.set(".halo", { xPercent: -50, yPercent: -50 });
+      gsap.to(".halo", { rotation: 360, duration: 60, repeat: -1, ease: "none" });
+      gsap.to(".h2r", { rotation: -360, duration: 45, repeat: -1, ease: "none" });
+      gsap.fromTo(".fl", { scale: 0, opacity: 0, rotate: -50 },
+        { scale: 1, opacity: 1, rotate: 0, duration: 1.8, stagger: 0.18, delay: 0.3, ease: "back.out(1.5)" });
+      gsap.to(".fl", { y: "+=10", rotate: "+=3", repeat: -1, yoyo: true, duration: "random(2.5,4)", ease: "sine.inOut", delay: 2.4 });
+      gsap.fromTo(".tw", { opacity: 0.1, scale: 0.3 },
+        { opacity: 1, scale: 1, repeat: -1, yoyo: true, duration: "random(1,2.2)", stagger: { each: 0.12, from: "random" }, ease: "sine.inOut" });
+      gsap.from(".intro .lbl", { opacity: 0, letterSpacing: "1em", duration: 2, delay: 0.5 });
+      const ip = ["#F4C7C3", "#F9DCD8", "#E9D3A1", "#fff", "#E99AA0"];
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.background = ip[i % 5];
+        p.style.left = Math.random() * 100 + "%";
+        root.current.querySelector(".intro").appendChild(p);
+        gsap.to(p, { y: window.innerHeight + 80, x: "+=" + gsap.utils.random(-140, 140), rotation: gsap.utils.random(180, 720),
+          duration: gsap.utils.random(6, 11), delay: gsap.utils.random(0, 7), repeat: -1, ease: "none" });
+        gsap.to(p, { rotationX: 360, duration: 3, repeat: -1, ease: "none" });
+      }
 
       /* hero (waits for envelope) */
       gsap.set(".hero .fx", { opacity: 0 });
@@ -248,21 +318,38 @@ export default function EngagementInvitation() {
     }
   };
 
+  const petalsBurst = (x, y) => {
+    const cs = ["#F4C7C3", "#F9DCD8", "#E99AA0", "#E9D3A1", "#fff"];
+    for (let i = 0; i < 46; i++) {
+      const p = document.createElement("div");
+      p.className = "bp";
+      p.style.cssText += `left:${x}px;top:${y}px;background:${cs[i % 5]}`;
+      document.body.appendChild(p);
+      gsap.timeline({ onComplete: () => p.remove() })
+        .to(p, { x: gsap.utils.random(-280, 280), y: gsap.utils.random(-240, -40), rotation: gsap.utils.random(-360, 360),
+          duration: gsap.utils.random(0.7, 1.1), ease: "power2.out" })
+        .to(p, { y: "+=" + window.innerHeight, x: "+=" + gsap.utils.random(-90, 90), rotation: "+=360", opacity: 0,
+          duration: gsap.utils.random(2, 3), ease: "power1.in" });
+    }
+  };
+
   const openEnvelope = () => {
     if (opened) return;
     setOpened(true);
     const r = q(".seal")[0].getBoundingClientRect();
-    gsap.killTweensOf([".env", ".seal"]);
+    gsap.killTweensOf([".env", ".seal", ".fl"]);
     gsap.timeline()
       .to(".open-btn", { opacity: 0, y: 20, duration: 0.4 })
       .to(".seal", { scale: 1.5, duration: 0.25 }, 0)
-      .add(() => sparks(r.left + r.width / 2, r.top + r.height / 2, 44), 0.2)
+      .add(() => { const x = r.left + r.width / 2, y = r.top + r.height / 2; sparks(x, y, 44); petalsBurst(x, y); }, 0.2)
       .to(".seal", { scale: 0, rotate: 200, opacity: 0, duration: 0.5, ease: "back.in(2)" }, 0.25)
       .to(".e-flap", { rotateX: 180, duration: 1.1, ease: "power3.inOut" }, 0.7)
       .set(".e-flap", { zIndex: 1 }, 1.25)
       .to(".e-card", { y: "-62%", duration: 1.1, ease: "power3.out" }, 1.5)
       .to(".e-card", { scale: 1.12, duration: 0.8, ease: "sine.inOut" }, 2.2)
       .to(".env", { y: "120vh", rotate: 8, duration: 1.1, ease: "power3.in" }, 3.1)
+      .to(".fl", { scale: 1.35, opacity: 0, duration: 1.1, stagger: 0.1, ease: "power2.in" }, 2.6)
+      .to(".halo", { scale: 1.6, opacity: 0, duration: 1.2 }, 2.8)
       .to(".intro", { opacity: 0, duration: 0.8 }, 3.5)
       .add(() => {
         setGone(true);
@@ -291,6 +378,16 @@ export default function EngagementInvitation() {
 
       {!gone && (
         <div className="intro">
+          <div className="halo" />
+          <div className="halo h2r" />
+          {Array.from({ length: 18 }, (_, i) => (
+            <i className="tw" key={i} style={{ left: `${(i * 37 + 11) % 96}%`, top: `${(i * 53 + 7) % 94}%`, transform: `scale(${0.6 + (i % 4) * 0.25})` }} />
+          ))}
+          <div className="fl a"><Bouquet /></div>
+          <div className="fl b"><Bouquet flip /></div>
+          <div className="fl c"><Bouquet mini /></div>
+          <div className="fl d"><Bouquet mini flip /></div>
+          <p className="lbl" style={{ position: "relative", zIndex: 2, marginBottom: -20 }}>A special invitation</p>
           <div className="env">
             <div className="e-back" />
             <div className="e-card">
