@@ -13,7 +13,6 @@ const INFO = {
   dateText: "Friday, 18 December 2026",
   timeText: "7:00 PM",
   venue: "EL-BOSTAGE HALL",
-  dress: "Elegant, in soft pastel tones",
   mapUrl: "https://maps.app.goo.gl/bst4dt2PmQ7badFt6",
   phone: "201004737257",
   story: [
@@ -538,11 +537,10 @@ export default function EngagementInvitation() {
 
       {/* VENUE */}
       <section className="venue">
-        <p className="lbl">Where & what to wear</p>
+        <p className="lbl">The celebration</p>
         <Chars text="Find us here" />
         <div className="vgrid">
           <div className="vc"><h3>Hall</h3><p>{INFO.venue}</p></div>
-          <div className="vc"><h3>Dress code</h3><p>{INFO.dress}</p></div>
         </div>
         <div className="actions">
           <a className="btn" href={INFO.mapUrl} target="_blank" rel="noreferrer" onClick={burst}>Open in Maps</a>
