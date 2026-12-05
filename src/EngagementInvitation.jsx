@@ -25,20 +25,20 @@ const INFO = {
 };
 
 const css = `
-@import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=Tenor+Sans&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Tenor+Sans&display=swap');
 .inv{--ivory:#FDF9F4;--blush:#F7E1DC;--pearl:#EEF1EC;--gold:#C8A464;--gold2:#E9D3A1;--rose:#B9806F;--ink:#5E4A3F;
   font-family:'Tenor Sans',sans-serif;color:var(--ink);background:var(--ivory);overflow-x:hidden;position:relative;line-height:1.7}
 .inv *{box-sizing:border-box;margin:0}
 .inv section{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:clamp(90px,14vw,190px) 6vw;text-align:center;position:relative;overflow:hidden}
-.d{font-family:'Bodoni Moda',serif}
+.d{font-family:'Cormorant Garamond',serif}
 .gold{background:linear-gradient(100deg,#B58B45,#F3E0AE 40%,#C8A464 60%,#8F6A2C);background-size:200% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .glow{position:absolute;border-radius:50%;filter:blur(80px);opacity:.65;pointer-events:none}
 .lbl{letter-spacing:.38em;font-size:clamp(11px,2.6vw,14px);text-transform:uppercase;color:var(--rose)}
-.h2{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:clamp(46px,9vw,120px);line-height:1.15;
-  margin:14px 0 clamp(40px,6vw,80px);overflow:hidden;padding-bottom:.1em}
-.h2 .c{display:inline-block}
+.h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:clamp(50px,10vw,130px);line-height:1.2;
+  margin:14px 0 clamp(40px,6vw,80px);overflow:hidden;padding:.05em .1em .18em;font-weight:500}
+.h2 .c{display:inline-block;padding:0 .12em}
 .bar{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--rose));transform-origin:left;transform:scaleX(0);z-index:90}
 .btn{font-family:'Tenor Sans',sans-serif;letter-spacing:.25em;text-transform:uppercase;font-size:13px;padding:19px 44px;border-radius:60px;
   border:1px solid var(--gold);background:linear-gradient(120deg,#fff,#F8EBD0);color:#8F6A2C;cursor:pointer;text-decoration:none;
@@ -65,9 +65,9 @@ const css = `
 .hero{background:radial-gradient(ellipse at 50% 15%,#fff 0%,var(--ivory) 45%,var(--blush) 140%)}
 .rings{width:170px;height:100px}
 .rings path,.rings circle{fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round}
-.names{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:clamp(78px,21vw,300px);line-height:.95;
+.names{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(78px,21vw,300px);line-height:1.1;
   display:flex;flex-direction:column;align-items:center;margin:26px 0}
-.names span{display:block;padding:0 .1em}
+.names span{display:block;padding:.06em .2em .14em}
 .names .amp{font-size:.3em;font-style:normal;line-height:1.3;letter-spacing:.1em}
 .sub{font-size:clamp(15px,3vw,20px);letter-spacing:.2em;max-width:620px}
 .scroll{width:1px;height:100px;background:linear-gradient(var(--gold),transparent);margin-top:46px;transform-origin:top}
@@ -76,7 +76,7 @@ const css = `
 
 /* marquee */
 .mq{background:var(--ink);color:var(--gold2);padding:30px 0;overflow:hidden;white-space:nowrap}
-.mq-t{display:inline-flex;gap:60px;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(28px,5vw,56px)}
+.mq-t{display:inline-flex;gap:60px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(28px,5vw,56px)}
 
 /* story */
 .story{background:var(--ivory)}
@@ -84,7 +84,7 @@ const css = `
 .tl-line{position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(var(--gold),var(--rose));transform-origin:top}
 .tl-i{position:relative;padding-left:56px}
 .tl-i::before{content:"";position:absolute;left:5px;top:12px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
-.tl-i h3{font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size:clamp(30px,5vw,52px);color:var(--rose);line-height:1.2}
+.tl-i h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size:clamp(30px,5vw,52px);color:var(--rose);line-height:1.2}
 .tl-i p{font-size:clamp(16px,2.4vw,20px);max-width:480px;margin-top:10px}
 @media(min-width:800px){.tl-line{left:50%}.tl-i{width:50%;padding:0 60px 0 0;text-align:right}
  .tl-i:nth-child(odd){margin-left:0}.tl-i:nth-child(even){margin-left:50%;padding:0 0 0 60px;text-align:left}
@@ -104,7 +104,7 @@ const css = `
 .timer{display:flex;gap:clamp(12px,3vw,34px);flex-wrap:wrap;justify-content:center}
 .unit{width:clamp(80px,21vw,170px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--gold);display:flex;flex-direction:column;
   align-items:center;justify-content:center;background:#fff9}
-.unit b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(32px,8vw,76px);line-height:1}
+.unit b{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(34px,8vw,80px);line-height:1.1}
 .unit i{font-style:normal;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--rose)}
 
 /* venue */
@@ -112,7 +112,7 @@ const css = `
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;width:min(1000px,100%);margin-bottom:56px}
 .vc{background:rgba(255,255,255,.75);border:1px solid var(--gold2);border-radius:26px;padding:40px 26px}
 .vc h3{font-weight:400;letter-spacing:.3em;text-transform:uppercase;font-size:13px;color:var(--rose);margin-bottom:12px}
-.vc p{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(22px,3vw,30px);line-height:1.35}
+.vc p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,3vw,30px);line-height:1.35}
 
 /* rsvp */
 .rsvp{background:var(--ivory)}
@@ -121,7 +121,7 @@ const css = `
 .fm textarea{min-height:120px;resize:vertical}
 .fm .btn{align-self:center;margin-top:10px}
 footer.ft{background:var(--ink);color:var(--gold2);text-align:center;padding:90px 6vw}
-footer.ft p:first-child{font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(44px,9vw,110px);line-height:1.1}
+footer.ft p:first-child{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(44px,9vw,110px);line-height:1.1}
 @media (prefers-reduced-motion:reduce){.petal{display:none}}
 `;
 
