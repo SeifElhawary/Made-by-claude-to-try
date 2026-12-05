@@ -127,16 +127,17 @@ const css = `
 .vc h3{font-weight:400;letter-spacing:.3em;text-transform:uppercase;font-size:13px;color:var(--rose);margin-bottom:12px}
 .vc p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(22px,3vw,30px);line-height:1.35}
 
-/* rsvp */
-.rsvp{background:var(--ivory)}
-.fm{width:min(620px,100%);display:flex;flex-direction:column;gap:18px;text-align:left}
-.fm input,.fm select,.fm textarea{font:inherit;font-size:17px;padding:18px 22px;border-radius:16px;border:1px solid var(--gold2);background:#fff;color:var(--ink);width:100%}
-.fm textarea{min-height:120px;resize:vertical}
-.fm .btn{align-self:center;margin-top:10px}
+.inv .love{background:linear-gradient(180deg,var(--blush),var(--ivory) 70%);padding:5vh 6vw;gap:6px}
+.lsvg{width:min(88vw,50vh);height:auto;overflow:visible;filter:drop-shadow(0 20px 30px rgba(185,128,111,.25))}
 footer.ft{background:var(--ink);color:var(--gold2);text-align:center;padding:90px 6vw}
 footer.ft p:first-child{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(44px,9vw,110px);line-height:1.1}
 @media (prefers-reduced-motion:reduce){.petal{display:none}}
 `;
+
+const HEART = "M300 520 C80 380 40 220 140 150 C210 100 280 140 300 200 C320 140 390 100 460 150 C560 220 520 380 300 520Z";
+const MH = "M0 8 C-14 -2 -12 -14 -4 -12 C-1 -11 0 -8 0 -8 C0 -8 1 -11 4 -12 C12 -14 14 -2 0 8Z";
+const star = (x, y) => `M${x} ${y - 8}L${x + 2} ${y - 2}L${x + 8} ${y}L${x + 2} ${y + 2}L${x} ${y + 8}L${x - 2} ${y + 2}L${x - 8} ${y}L${x - 2} ${y - 2}Z`;
+const Pop = ({ cx, cy, children }) => <g className="pop" data-cx={cx} data-cy={cy}>{children}</g>;
 
 const Chars = ({ text, className = "" }) => (
   <h2 className={`h2 ${className}`}>
@@ -173,13 +174,71 @@ const Leaf = ({ x, y, r, s = 1 }) => (
     <path d="M4 0 H76" stroke="#8FA88E" strokeWidth="1" />
   </g>
 );
-const Bouquet = ({ mini, flip }) => (
+/* ---------- realistic rose (intro bouquets) ---------- */
+const RP = {
+  pink: ["#B73B5A", "#EE8FA0", "#F9C9CF"],
+  blush: ["#D98893", "#F6C9C6", "#FFF1EC"],
+  champ: ["#C48F45", "#EFCB8E", "#FBEFD3"],
+};
+const LAYERS = [[1, 1, 2], [0, 1, 2], [0, 0, 1]];
+const RoseDefs = ({ u }) => (
+  <defs>
+    {Object.entries(RP).map(([k, c]) =>
+      LAYERS.map((L, i) => (
+        <radialGradient key={k + i} id={`g${u}${k}${i}`} gradientUnits="userSpaceOnUse" cx="50" cy="54" r="46">
+          <stop offset="0" stopColor={c[L[0]]} /><stop offset=".5" stopColor={c[L[1]]} /><stop offset="1" stopColor={c[L[2]]} />
+        </radialGradient>
+      ))
+    )}
+    <linearGradient id={`lf${u}`} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stopColor="#6F946E" /><stop offset="1" stopColor="#B7D0B1" />
+    </linearGradient>
+    <filter id={`sh${u}`} x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1.6" stdDeviation="1.6" floodColor="#5a2330" floodOpacity=".35" />
+    </filter>
+  </defs>
+);
+const PETAL = "M50 52C28 46 10 30 20 14C27 3 40 5 50 9C60 5 73 3 80 14C90 30 72 46 50 52Z";
+const Petal = ({ u, p, i, r, k = 1 }) => (
+  <g transform={`translate(50 50) rotate(${r}) scale(${k}) translate(-50 -50)`}>
+    <path d={PETAL} fill={`url(#g${u}${p}${i})`} stroke={RP[p][0]} strokeWidth=".7" strokeOpacity=".55" />
+    <path d="M50 50C46 38 47 24 50 14M50 50C40 42 33 30 32 20M50 50C60 42 67 30 68 20" fill="none" stroke={RP[p][0]} strokeOpacity=".22" strokeWidth=".8" />
+    <path d="M23 12C31 5 41 6 50 10C59 6 69 5 77 12" fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth="1.3" strokeLinecap="round" />
+  </g>
+);
+const RealRose = ({ x, y, s = 1, p = "pink", u }) => (
+  <g transform={`translate(${x - 50 * s} ${y - 50 * s}) scale(${s})`}>
+    <g filter={`url(#sh${u})`}>{[0, 72, 144, 216, 288].map((r) => <Petal key={r} u={u} p={p} i={0} r={r} />)}</g>
+    <g filter={`url(#sh${u})`}>{[36, 108, 180, 252, 324].map((r) => <Petal key={r} u={u} p={p} i={1} r={r} k={0.74} />)}</g>
+    <g filter={`url(#sh${u})`}>{[18, 108, 198, 288].map((r) => <Petal key={r} u={u} p={p} i={2} r={r} k={0.5} />)}</g>
+    <circle cx="50" cy="50" r="7" fill={`url(#g${u}${p}2)`} opacity=".7" />
+    <path d="M50 50C44 44 46 36 53 37C60 38 61 48 54 53C46 58 38 50 40 42" fill="none" stroke={RP[p][0]} strokeWidth="1.4" strokeLinecap="round" strokeOpacity=".8" />
+    <ellipse cx="38" cy="34" rx="14" ry="8" fill="#fff" opacity=".16" transform="rotate(-30 38 34)" />
+  </g>
+);
+const RealLeaf = ({ x, y, r, s = 1, u }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+    <path d="M0 0C20 -26 64 -22 96 0C64 22 20 26 0 0Z" fill={`url(#lf${u})`} stroke="#6F946E" strokeWidth="1" />
+    <path d="M4 0H92M28 0L46 -11M28 0L46 11M50 0L68 -9M50 0L68 9M68 0L82 -5M68 0L82 5" fill="none" stroke="#5E8260" strokeOpacity=".6" strokeWidth=".9" />
+  </g>
+);
+const Sprig = ({ x, y, r }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r})`}>
+    <path d="M0 0C6 -18 10 -34 8 -52" stroke="#9DB59B" strokeWidth="1.4" fill="none" />
+    {[[8, -52], [0, -40], [14, -42], [4, -28], [12, -30], [-2, -50]].map(([a, b], i) => (
+      <circle key={i} cx={a} cy={b} r="3.4" fill="#fff" stroke="#E5D7C3" strokeWidth=".6" />
+    ))}
+  </g>
+);
+const Bouquet = ({ mini, flip, uid = "a" }) => (
   <svg viewBox="0 0 300 300" style={flip ? { transform: "scaleX(-1)" } : null}>
-    <Leaf x="150" y="170" r="-150" s="1.3" /><Leaf x="150" y="170" r="-30" s="1.3" />
-    <Leaf x="120" y="190" r="120" s="1.1" /><Leaf x="170" y="120" r="-80" s="1.1" />
-    {!mini && <><Rose x="225" y="95" s="1.05" p="champ" /><Rose x="70" y="225" s="1" p="blush" /></>}
-    <Rose x="150" y="160" s={mini ? 1.7 : 1.5} p="pink" />
-    {mini && <Rose x="215" y="95" s="1" p="blush" />}
+    <RoseDefs u={uid} />
+    <Sprig x="150" y="170" r="-115" /><Sprig x="150" y="170" r="15" /><Sprig x="150" y="170" r="-60" />
+    <RealLeaf x="150" y="170" r="-150" s="1.3" u={uid} /><RealLeaf x="150" y="170" r="-30" s="1.3" u={uid} />
+    <RealLeaf x="120" y="190" r="120" s="1.1" u={uid} /><RealLeaf x="170" y="120" r="-80" s="1.1" u={uid} />
+    {!mini && <><RealRose x="225" y="95" s="1.05" p="champ" u={uid} /><RealRose x="70" y="225" s="1" p="blush" u={uid} /></>}
+    <RealRose x="150" y="160" s={mini ? 1.7 : 1.5} p="pink" u={uid} />
+    {mini && <RealRose x="215" y="95" s="1" p="blush" u={uid} />}
   </svg>
 );
 
@@ -189,7 +248,6 @@ export default function EngagementInvitation() {
   const [opened, setOpened] = useState(false);
   const [gone, setGone] = useState(false);
   const [t, setT] = useState({ d: 0, h: 0, m: 0, s: 0 });
-  const [f, setF] = useState({ name: "", guests: "1", going: "Yes, I'll be there", note: "" });
   const q = gsap.utils.selector(root);
 
   useEffect(() => {
@@ -293,13 +351,35 @@ export default function EngagementInvitation() {
         scrollTrigger: { trigger: ".cal-g", start: "top 85%" } });
       gsap.to(".cal-g .on", { scale: 1.2, repeat: -1, yoyo: true, duration: 0.9, ease: "sine.inOut" });
 
-      /* countdown / venue / rsvp */
+      /* countdown / venue */
       gsap.from(".unit", { opacity: 0, scale: 0, rotate: -180, duration: 1.1, stagger: 0.15, ease: "back.out(1.8)",
         scrollTrigger: { trigger: ".timer", start: "top 88%" } });
       gsap.from(".vc", { opacity: 0, y: 100, rotate: (i) => (i - 1) * 6, duration: 1.2, stagger: 0.2, ease: "power4.out",
         scrollTrigger: { trigger: ".vgrid", start: "top 85%" } });
       gsap.from(".venue .btn", { opacity: 0, y: 30, stagger: 0.2, scrollTrigger: { trigger: ".venue .actions", start: "top 95%" } });
-      gsap.from(".fm > *", { opacity: 0, y: 50, stagger: 0.12, duration: 0.9, scrollTrigger: { trigger: ".fm", start: "top 85%" } });
+      /* animated SVG: pinned + scrubbed */
+      root.current.querySelectorAll(".dp").forEach((p) => {
+        const L = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: L, strokeDashoffset: L });
+      });
+      const pops = gsap.utils.toArray(".love .pop");
+      gsap.set(pops, { opacity: 0 });
+      gsap.set(".lt", { opacity: 0 });
+      const lt = gsap.timeline({ scrollTrigger: { trigger: ".love", start: "top top", end: "+=2600", pin: true, scrub: 1, anticipatePin: 1 } });
+      lt.to(".dp", { strokeDashoffset: 0, duration: 3, stagger: 0.5, ease: "none" })
+        .to(".hf", { opacity: 0.55, duration: 1 })
+        .fromTo(".rg1", { x: -280, opacity: 0 }, { x: 0, opacity: 1, duration: 2, ease: "power2.out" }, "rings")
+        .fromTo(".rg2", { x: 280, opacity: 0 }, { x: 0, opacity: 1, duration: 2, ease: "power2.out" }, "rings");
+      pops.forEach((el) =>
+        lt.fromTo(el, { scale: 0, rotate: -140, opacity: 0, svgOrigin: `${el.dataset.cx} ${el.dataset.cy}` },
+          { scale: 1, rotate: 0, opacity: 1, duration: 0.9, ease: "back.out(1.7)" }, ">-0.6"));
+      lt.fromTo(".fh", { y: 0 }, { y: -320, duration: 2.5, stagger: 0.25, ease: "none" }, "hearts")
+        .to(".fh", { keyframes: [{ opacity: 1, duration: 0.5 }, { opacity: 0, duration: 2 }], stagger: 0.25 }, "hearts")
+        .fromTo(".lt", { opacity: 0, y: 60, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.5 }, ">-1.2")
+        .to({}, { duration: 1 });
+      gsap.to(".beat", { scale: 1.025, svgOrigin: "300 300", repeat: -1, yoyo: true, duration: 0.8, ease: "sine.inOut" });
+      gsap.to(".st", { opacity: 0.15, repeat: -1, yoyo: true, duration: "random(.8,1.8)", stagger: { each: 0.2, from: "random" } });
+
       gsap.from("footer.ft p", { opacity: 0, y: 60, filter: "blur(12px)", stagger: 0.2, duration: 1.4, scrollTrigger: { trigger: "footer.ft", start: "top 85%" } });
     }, root);
     return () => ctx.revert();
@@ -360,11 +440,6 @@ export default function EngagementInvitation() {
   };
 
   const burst = (e) => sparks(e.clientX, e.clientY);
-  const sendRsvp = (e) => {
-    burst(e);
-    const msg = `Hello! This is ${f.name || "a guest"}.\n${f.going}.\nGuests: ${f.guests}.${f.note ? `\nMessage: ${f.note}` : ""}\n— ${INFO.groom} & ${INFO.bride}'s engagement 🤍`;
-    window.open(`https://wa.me/${INFO.phone}?text=${encodeURIComponent(msg)}`, "_blank");
-  };
 
   /* calendar data */
   const first = new Date(2026, 11, 1).getDay();
@@ -383,10 +458,10 @@ export default function EngagementInvitation() {
           {Array.from({ length: 18 }, (_, i) => (
             <i className="tw" key={i} style={{ left: `${(i * 37 + 11) % 96}%`, top: `${(i * 53 + 7) % 94}%`, transform: `scale(${0.6 + (i % 4) * 0.25})` }} />
           ))}
-          <div className="fl a"><Bouquet /></div>
-          <div className="fl b"><Bouquet flip /></div>
-          <div className="fl c"><Bouquet mini /></div>
-          <div className="fl d"><Bouquet mini flip /></div>
+          <div className="fl a"><Bouquet uid="a" /></div>
+          <div className="fl b"><Bouquet flip uid="b" /></div>
+          <div className="fl c"><Bouquet mini uid="c" /></div>
+          <div className="fl d"><Bouquet mini flip uid="d" /></div>
           <p className="lbl" style={{ position: "relative", zIndex: 2, marginBottom: -20 }}>A special invitation</p>
           <div className="env">
             <div className="e-back" />
@@ -474,22 +549,40 @@ export default function EngagementInvitation() {
         </div>
       </section>
 
-      {/* RSVP */}
-      <section className="rsvp">
-        <p className="lbl">Kindly reply</p>
-        <Chars text="Will you join us?" />
-        <div className="fm">
-          <input placeholder="Your full name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
-          <select value={f.going} onChange={(e) => setF({ ...f, going: e.target.value })}>
-            <option>Yes, I'll be there</option>
-            <option>Sorry, I can't make it</option>
-          </select>
-          <select value={f.guests} onChange={(e) => setF({ ...f, guests: e.target.value })}>
-            {[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n} {n === 1 ? "guest" : "guests"}</option>)}
-          </select>
-          <textarea placeholder="A message for the couple (optional)" value={f.note} onChange={(e) => setF({ ...f, note: e.target.value })} />
-          <button className="btn" onClick={sendRsvp}>Confirm on WhatsApp</button>
-        </div>
+      {/* LOVE (animated SVG) */}
+      <section className="love">
+        <p className="lbl">Forever starts here</p>
+        <svg className="lsvg" viewBox="0 0 600 600">
+          {[[70, 90], [530, 70], [40, 330], [560, 360], [120, 560], [490, 540], [300, 40]].map(([x, y], i) => (
+            <path className="st" key={i} d={star(x, y)} fill="#C8A464" />
+          ))}
+          <g className="beat">
+            <path className="hf" d={HEART} fill="#F7D5D0" opacity="0" />
+            <path className="dp" d={HEART} fill="none" stroke="#C8A464" strokeWidth="3" strokeLinejoin="round" />
+            <path className="dp" d={HEART} fill="none" stroke="#E9D3A1" strokeWidth="1.5"
+              transform="translate(300 300) scale(.88) translate(-300 -300)" />
+          </g>
+          <path className="dp" d="M300 520C200 565 90 525 55 430" fill="none" stroke="#9DB59B" strokeWidth="3" strokeLinecap="round" />
+          <path className="dp" d="M300 520C400 565 510 525 545 430" fill="none" stroke="#9DB59B" strokeWidth="3" strokeLinecap="round" />
+          {[[215, 548, 200], [140, 528, 215], [85, 480, 235], [385, 548, -20], [460, 528, -35], [515, 480, -55]].map(([x, y, r], i) => (
+            <Pop key={i} cx={x} cy={y}><Leaf x={x} y={y} r={r} s={0.55} /></Pop>
+          ))}
+          <g className="rg1"><circle cx="255" cy="300" r="62" fill="none" stroke="#C8A464" strokeWidth="8" />
+            <circle cx="255" cy="300" r="62" fill="none" stroke="#F6E7C4" strokeWidth="2" /></g>
+          <g className="rg2"><circle cx="345" cy="300" r="62" fill="none" stroke="#C8A464" strokeWidth="8" />
+            <circle cx="345" cy="300" r="62" fill="none" stroke="#F6E7C4" strokeWidth="2" />
+            <Pop cx={345} cy={226}><path d="M345 206L359 226L345 246L331 226Z" fill="#fff" stroke="#C8A464" strokeWidth="2" /></Pop></g>
+          <Pop cx={300} cy={100}><Rose x={300} y={100} s={0.85} p="pink" /></Pop>
+          <Pop cx={140} cy={118}><Rose x={140} y={118} s={0.65} p="blush" /></Pop>
+          <Pop cx={460} cy={118}><Rose x={460} y={118} s={0.65} p="champ" /></Pop>
+          <Pop cx={300} cy={540}><Rose x={300} y={540} s={0.6} p="pink" /></Pop>
+          {[160, 215, 270, 330, 385, 440, 245].map((x, i) => (
+            <g className="fh" key={i} opacity="0"><path d={MH} transform={`translate(${x} ${470 - (i % 3) * 20}) scale(${0.7 + (i % 3) * 0.25})`} fill="#E99AA0" /></g>
+          ))}
+        </svg>
+        <p className="lt d gold" style={{ fontStyle: "italic", fontSize: "clamp(40px,8vw,96px)", lineHeight: 1.15 }}>
+          {INFO.groom} & {INFO.bride}
+        </p>
       </section>
 
       <footer className="ft">
