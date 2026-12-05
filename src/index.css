@@ -1,0 +1,19 @@
+@import "tailwindcss";
+.font-display {
+  font-family: "Cinzel", "Cormorant Garamond", serif;
+}
+@theme {
+  --font-serif: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
